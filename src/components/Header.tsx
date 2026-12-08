@@ -6,7 +6,6 @@ interface HeaderProps {
   darkMode: boolean;
   onToggleTheme: () => void;
   onOpenShare: () => void;
-  onOpenEdit: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -26,19 +25,19 @@ export const Header: React.FC<HeaderProps> = ({
           {name}
         </a>
 
-        {/* Zone 2: 4–5 clean single-line text navigation links */}
+        {/* Zone 2: 5 clean single-line text navigation links */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-400">
-          <a href="#about" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
-            About
+          <a href="#github-account" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
+            GitHub
           </a>
-          <a href="#social-hub" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
-            Social Hub
+          <a href="#education" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
+            Education
           </a>
-          <a href="#projects" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
-            Portfolio
+          <a href="#future-goals" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
+            Future Vision
           </a>
-          <a href="#expertise" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
-            Expertise
+          <a href="#skills" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
+            Skills &amp; Life
           </a>
           <a href="#contact" className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors whitespace-nowrap shrink-0">
             Contact
@@ -63,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-lg hover:bg-stone-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 active:scale-95 shadow-xs"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>Share Hub</span>
+            <span>Share Profile</span>
           </button>
         </div>
       </div>

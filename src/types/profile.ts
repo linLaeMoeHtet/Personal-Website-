@@ -1,20 +1,6 @@
-export type SocialPlatform = 
-  | 'linkedin'
-  | 'github'
-  | 'x'
-  | 'instagram'
-  | 'youtube'
-  | 'facebook'
-  | 'telegram'
-  | 'tiktok'
-  | 'threads'
-  | 'behance'
-  | 'dribbble'
-  | 'whatsapp'
-  | 'email'
-  | 'website';
+export type SocialPlatform = 'github' | 'email' | 'website';
 
-export type SocialCategory = 'all' | 'professional' | 'creative' | 'social' | 'code';
+export type SocialCategory = 'all' | 'code' | 'professional' | 'creative' | 'social';
 
 export interface SocialLink {
   id: string;
@@ -28,58 +14,72 @@ export interface SocialLink {
   color?: string;
 }
 
-export interface Project {
+export interface GedSubjectScore {
+  subject: string;
+  language: string;
+  date: string;
+  score: number;
+  percentile: number;
+  status: string;
+}
+
+export interface EducationCredential {
   id: string;
   title: string;
-  category: string;
-  description: string;
-  imageUrl: string;
-  tags: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-  year: string;
+  issuer: string;
+  date: string;
+  summary: string;
+  highlights: string[];
+  pdfUrl?: string;
+  pdfLabel?: string;
+  secondaryPdfUrl?: string;
+  secondaryPdfLabel?: string;
+  verifyUrl?: string;
+  gedScores?: GedSubjectScore[];
+  gedTotal?: number;
 }
 
-export interface Experience {
+export interface FutureGoal {
   id: string;
-  role: string;
-  company: string;
-  period: string;
-  location: string;
+  title: string;
+  focusArea: string;
   description: string;
+  impactPoints: string[];
 }
 
-export interface Education {
+export interface CertificateSkill {
   id: string;
-  degree: string;
-  institution: string;
-  year: string;
-  details?: string;
+  title: string;
+  issuer: string;
+  date: string;
+  certificateId: string;
+  details: string;
+  pdfUrl: string;
 }
 
-export interface SkillItem {
-  name: string;
-  level: string; // e.g., 'Advanced', 'Expert'
-  category: 'Design' | 'Development' | 'Strategy' | 'Tools';
+export interface PersonalInterest {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  photoUrl?: string;
+  photoCaption?: string;
 }
 
 export interface ProfileData {
   name: string;
   title: string;
-  pronouns: string;
   location: string;
   timezone: string;
   bio: string;
-  aboutLong: string;
   avatarUrl: string;
   coverBannerUrl: string;
   email: string;
-  phone?: string;
   availableForWork: boolean;
   availabilityNote: string;
   socialLinks: SocialLink[];
-  projects: Project[];
-  skills: SkillItem[];
-  experiences: Experience[];
-  education: Education[];
+  educationCredentials: EducationCredential[];
+  futureGoals: FutureGoal[];
+  certificateSkills: CertificateSkill[];
+  personalInterests: PersonalInterest[];
 }
