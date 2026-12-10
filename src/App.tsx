@@ -32,6 +32,7 @@ import {
   Waves,
   Compass,
   ChevronRight,
+  ShoppingBag,
 } from 'lucide-react';
 
 interface ActivePdf {
@@ -46,7 +47,7 @@ interface ActivePhoto {
   url: string;
 }
 
-const STORAGE_KEY = 'linlae_profile_v2';
+const STORAGE_KEY = 'linlae_profile_v3';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -60,10 +61,28 @@ export default function App() {
 
   const [profile, setProfile] = useState<ProfileData>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
+      const savedV3 = localStorage.getItem(STORAGE_KEY);
+      if (savedV3) {
         try {
-          return JSON.parse(saved);
+          return JSON.parse(savedV3);
+        } catch {
+          return DEFAULT_PROFILE;
+        }
+      }
+      const savedV2 = localStorage.getItem('linlae_profile_v2');
+      if (savedV2) {
+        try {
+          const parsed = JSON.parse(savedV2);
+          return {
+            ...DEFAULT_PROFILE,
+            avatarUrl: parsed.avatarUrl || DEFAULT_PROFILE.avatarUrl,
+            name: parsed.name || DEFAULT_PROFILE.name,
+            title: parsed.title || DEFAULT_PROFILE.title,
+            bio: parsed.bio || DEFAULT_PROFILE.bio,
+            email: parsed.email || DEFAULT_PROFILE.email,
+            location: parsed.location || DEFAULT_PROFILE.location,
+            socialLinks: parsed.socialLinks || DEFAULT_PROFILE.socialLinks,
+          };
         } catch {
           return DEFAULT_PROFILE;
         }
@@ -517,25 +536,31 @@ export default function App() {
                 Future Vision
               </p>
               <h2 className="text-3xl md:text-[44px] font-apple-display font-semibold text-[#f5f5f7] leading-[1.08]">
-                Healthcare Technology &amp; Wearables.
+                Healthcare Technology &amp; Smart Platforms.
               </h2>
               <p className="text-[17px] leading-[1.47] text-[#a1a1a6] mt-3">
-                I aspire to design and build medical diagnostic systems and personal health-tracking devices that protect everyday lives.
+                I aspire to build medical diagnostic devices, personal health-tracking wearables, and connected everyday platforms like Your Private Chef.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {profile.futureGoals.map((goal, idx) => (
                 <div
                   key={goal.id}
-                  className="p-8 rounded-2xl bg-[#1d1d1f] border border-white/[0.08] flex flex-col justify-between space-y-6"
+                  className="p-7 rounded-2xl bg-[#1d1d1f] border border-white/[0.08] flex flex-col justify-between space-y-6"
                 >
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-xl bg-[#242426] text-[#2997ff] flex items-center justify-center">
-                        {idx === 0 ? <Activity className="w-5 h-5" /> : <Watch className="w-5 h-5" />}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-11 h-11 rounded-xl bg-[#242426] text-[#2997ff] flex items-center justify-center shrink-0">
+                        {goal.id === 'future-xray' ? (
+                          <Activity className="w-5 h-5" />
+                        ) : goal.id === 'future-watch' ? (
+                          <Watch className="w-5 h-5" />
+                        ) : (
+                          <ShoppingBag className="w-5 h-5" />
+                        )}
                       </div>
-                      <span className="text-xs font-mono-data text-[#86868b]">
+                      <span className="text-[11px] font-mono-data text-[#86868b] text-right">
                         0{idx + 1}. {goal.focusArea}
                       </span>
                     </div>

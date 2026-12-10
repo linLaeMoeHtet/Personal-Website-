@@ -129,6 +129,17 @@ export const DEFAULT_PROFILE: ProfileData = {
         'Human-centered comfort & everyday battery efficiency',
       ],
     },
+    {
+      id: 'future-private-chef',
+      title: 'Your Private Chef',
+      focusArea: 'Smart Culinary Web & Grocery Integration',
+      description: 'In the future, I want to expand my web project "Your Private Chef" with a smart shopping-list system connected directly to supermarkets—so users can instantly order the exact ingredients they need for every recipe.',
+      impactPoints: [
+        'Interactive ingredient buy-list built directly on the web',
+        'Direct supermarket integration for seamless ingredient ordering',
+        'Effortless meal planning from recipe discovery to kitchen delivery',
+      ],
+    },
   ],
   certificateSkills: [
     {
